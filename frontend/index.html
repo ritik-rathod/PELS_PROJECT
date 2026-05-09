@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PELS — Prompt Engineering Literacy Scale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="grid-bg"></div>
+
+  <header class="site-header">
+    <div class="logo-mark">PELS</div>
+    <div class="header-meta">
+      <span class="version-tag">v1.0</span>
+      <span class="mode-pill" id="modePill">● FALLBACK</span>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="hero">
+      <p class="eyebrow">Prompt Intelligence Engine</p>
+      <h1 class="hero-title">How good<br/><em>is your prompt?</em></h1>
+      <p class="hero-sub">Write any prompt. Get an instant quality score, dimension-by-dimension breakdown, actionable feedback, and a rewritten version — all without an API key.</p>
+    </section>
+
+    <section class="eval-zone">
+      <div class="input-card">
+        <label class="input-label" for="promptInput">Your Prompt</label>
+        <textarea
+          id="promptInput"
+          class="prompt-textarea"
+          placeholder="Write your prompt here…"
+          rows="8"
+          spellcheck="false"
+        ></textarea>
+        <div class="input-footer">
+          <span class="char-count" id="charCount">0 characters</span>
+          <div class="btn-group">
+            <button class="btn btn-ghost" id="clearBtn">Clear</button>
+            <button class="btn btn-primary" id="evalBtn">
+              <span class="btn-label">Evaluate</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOADER -->
+    <div class="loader-wrap" id="loaderWrap" hidden>
+      <div class="loader-ring"></div>
+      <p class="loader-text">Analysing dimensions<span class="dots"></span></p>
+    </div>
+
+    <!-- RESULTS -->
+    <section class="results-wrap" id="resultsWrap" hidden>
+
+      <!-- Score hero -->
+      <div class="score-hero">
+        <div class="score-donut-wrap">
+          <svg class="score-donut" viewBox="0 0 120 120">
+            <circle class="donut-track" cx="60" cy="60" r="50" />
+            <circle class="donut-fill" id="donutFill" cx="60" cy="60" r="50"
+              stroke-dasharray="314"
+              stroke-dashoffset="314"
+            />
+          </svg>
+          <div class="score-center">
+            <span class="score-number" id="scoreNumber">—</span>
+            <span class="score-max">/10</span>
+          </div>
+        </div>
+
+        <div class="score-meta">
+          <p class="score-grade" id="scoreGrade">—</p>
+          <p class="score-desc" id="scoreDesc">—</p>
+          <span class="eval-mode-badge" id="evalModeBadge">FALLBACK MODE</span>
+        </div>
+      </div>
+
+      <!-- Dimensions -->
+      <div class="dimensions-card">
+        <h2 class="card-title">Dimension Scores</h2>
+        <div class="dim-list" id="dimList"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="feedback-card" id="feedbackCard">
+        <h2 class="card-title">Feedback</h2>
+        <p class="feedback-text" id="feedbackText"></p>
+      </div>
+
+      <!-- Improved Prompt -->
+      <div class="improved-card" id="improvedCard">
+        <div class="improved-header">
+          <h2 class="card-title">Improved Prompt</h2>
+          <button class="copy-btn" id="copyBtn" title="Copy to clipboard">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+        <pre class="improved-text" id="improvedText"></pre>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Prompt Engineering Literacy Scale</span>
+    <span class="footer-dot">·</span>
+    <span>Built for engineers who care about quality</span>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
